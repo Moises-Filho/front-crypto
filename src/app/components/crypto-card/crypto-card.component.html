@@ -1,0 +1,26 @@
+<div class="crypto-card">
+    <div class="crypto-header">
+        <h3>{{ crypto.name }} ({{ crypto.symbol.toUpperCase() }})</h3>
+        <span class="price">{{ formatPrice(crypto.currentPrice) }}</span>
+    </div>
+    
+    <div class="crypto-details">
+        <div class="detail">
+        <span class="label">Market Cap:</span>
+        <span class="value">{{ formatMarketCap(crypto.marketCap) }}</span>
+        </div>
+        
+        <div class="detail">
+        <span class="label">24h Change:</span>
+        <span [class]="'change ' + getPriceChangeClass(crypto.priceChange24h)">
+            {{ formatPrice(crypto.priceChange24h) }} 
+            ({{ crypto.priceChangePercentage24h.toFixed(2) }}%)
+        </span>
+        </div>
+        
+        <div class="detail">
+        <span class="label">Last Updated:</span>
+        <span class="value">{{ crypto.lastUpdated | date:'short' }}</span>
+        </div>
+    </div>
+</div>

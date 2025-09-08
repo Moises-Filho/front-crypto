@@ -1,0 +1,122 @@
+<div class="dashboard-container">
+    <div class="dashboard-inner">
+    <!-- Header -->
+        <div class="header d-flex justify-content-between align-items-center mb-4 p-3 bg-white rounded shadow-sm">
+            <h2 class="m-0 text-dark">
+                Dashboard
+            </h2>
+
+            <div class="controls d-flex gap-2">
+                <button (click)="updatePrices()" [disabled]="loading" class="btn btn-primary btn-sm">
+                <i class="bi bi-arrow-repeat me-1"></i> {{ loading ? 'Atualizando...' : 'Atualizar' }}
+                </button>
+                <!-- <button (click)="loadPrices()" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-bootstrap-reboot me-1"></i> Recarregar
+                </button> -->
+            </div>
+        </div>
+
+
+        <!-- KPIs -->
+        <div *ngIf="!loading && !error && prices.length > 0" class="row g-3 mb-4">
+            <div *ngFor="let kpi of getKpis()" class="col-md-3">
+            <div class="card text-center shadow-sm h-100 border-0 bg-light">
+                <div class="card-body">
+                <i [class]="kpi.icon + ' fs-2 text-' + kpi.color"></i>
+                <h6 class="mt-2 text-muted">{{ kpi.label }}</h6>
+                <h4 class="fw-bold">{{ kpi.value }}</h4>
+                </div>
+            </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-bar-chart-fill me-2"></i> Evolução de Preços</h5>
+                <ng-container *ngIf="prices.length > 0; else loadingTemplate">
+                <canvas id="cryptoChart" style="width: 100%; height: 300px;"></canvas>
+                </ng-container>
+                <ng-template #loadingTemplate>
+                <p>Carregando gráfico...</p>
+                </ng-template>
+            </div>
+        </div>
+
+        <!-- Market Cap -->
+        <!-- <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-bar-chart-fill me-2"></i> Market Cap</h5>
+                <canvas id="marketCapChart" style="width:100%;height:300px;"></canvas>
+            </div>
+        </div> -->
+
+        <!-- Evolução de Preços
+        <div class="card shadow-sm mb-4 border-0">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-line-chart me-2"></i> Evolução de Preços (Últimos 10 pontos)</h5>
+                <canvas id="priceHistoryChart" style="width:100%;height:300px;"></canvas>
+            </div>
+        </div> -->
+
+
+        <!-- Lista de criptos -->
+        <div *ngIf="!loading && !error && prices.length > 0" class="row">
+            <div *ngFor="let crypto of prices" class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100 border-0">
+                <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                    <h5 class="card-title mb-0">{{ crypto.name }}</h5>
+                    <small class="text-muted">{{ crypto.symbol.toUpperCase() }}</small>
+                    </div>
+                    <div class="text-end">
+                    <div class="fw-bold">{{ formatPrice(crypto.currentPrice) }}</div>
+                    <div [class.text-success]="crypto.priceChange24h > 0"
+                        [class.text-danger]="crypto.priceChange24h < 0"
+                        [class.text-muted]="crypto.priceChange24h === 0">
+                        <i [class]="crypto.priceChange24h >= 0 ? 'bi bi-arrow-up' : 'bi bi-arrow-down'"></i>
+                        {{ crypto.priceChangePercentage24h.toFixed(2) }}%
+                    </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <p class="mb-1"><strong>Market Cap:</strong> {{ formatMarketCap(crypto.marketCap) }}</p>
+                <p class="mb-1"><strong>Variação 24h:</strong> {{ formatPrice(crypto.priceChange24h) }}</p>
+                <p class="mb-0"><strong>Última atualização:</strong> {{ formatDate(crypto.lastUpdated) }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span [ngClass]="{
+                                'text-success': crypto.priceChange24h > 0,
+                                'text-danger': crypto.priceChange24h < 0,
+                                'text-muted': crypto.priceChange24h === 0
+                            }">
+                            <i [class]="crypto.priceChange24h > 0 ? 'bi bi-arrow-up-right' : crypto.priceChange24h < 0 ? 'bi bi-arrow-down-right' : 'bi bi-dash'"></i>
+                            {{ crypto.priceChange24h > 0 ? 'Tendência de alta' : crypto.priceChange24h < 0 ? 'Tendência de baixa' : 'Estável' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="text-center mt-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2">Carregando preços das criptomoedas...</p>
+        </div>
+
+        <!-- Erro -->
+        <div *ngIf="error && !loading" class="alert alert-danger mt-4 d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <div>
+            <h5>Erro ao carregar dados</h5>
+            <p>{{ error }}</p>
+            <button (click)="loadPrices()" class="btn btn-outline-light mt-2">
+                <i class="bi bi-arrow-clockwise"></i> Tentar Novamente
+            </button>
+            </div>
+        </div>
+    </div>
+
+</div>

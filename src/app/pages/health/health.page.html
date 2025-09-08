@@ -1,0 +1,94 @@
+<div class="health-container">
+    <h2 class="mb-4">
+        <i class="bi bi-heart-pulse-fill me-2 text-primary"></i> Health Check
+    </h2>
+
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+    <!-- Estado de erro -->
+    <div *ngIf="error && !loading" class="error-state">
+        <div class="error-icon">
+        <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+        </div>
+        <div class="error-content">
+        <h3>Erro ao verificar saúde</h3>
+        <p>{{ error }}</p>
+        <button (click)="checkHealth()" class="btn btn-retry">
+            <i class="bi bi-arrow-clockwise"></i> Tentar Novamente
+        </button>
+        </div>
+    </div>
+
+    <!-- Status de saúde -->
+    <div *ngIf="healthStatus && !loading" class="health-content">
+        <div class="health-header">
+        <h3>Status Geral</h3>
+        <span class="status-badge" [class]="getStatusClass(healthStatus.status)">
+            <i *ngIf="healthStatus.status === 'healthy'" class="bi bi-check-circle-fill"></i>
+            <i *ngIf="healthStatus.status === 'degraded'" class="bi bi-exclamation-circle-fill"></i>
+            <i *ngIf="healthStatus.status === 'unhealthy'" class="bi bi-x-circle-fill"></i>
+            {{ healthStatus.status }}
+        </span>
+        </div>
+
+        <div class="health-stats">
+        <div class="stat">
+            <span class="stat-label">Tempo Total</span>
+            <span class="stat-value">{{ healthStatus.totalDuration }}</span>
+        </div>
+        <div class="stat">
+            <span class="stat-label">Serviços Verificados</span>
+            <span class="stat-value">{{ (healthStatus.entries | keyvalue).length }}</span>
+        </div>
+        </div>
+
+        <div class="services-grid">
+        <div *ngFor="let entry of healthStatus.entries | keyvalue" class="service-card">
+            <div class="service-header">
+            <h4>{{ entry.key }}</h4>
+            <span class="status-badge" [class]="getStatusClass(entry.value.status)">
+                <i *ngIf="entry.value.status === 'healthy'" class="bi bi-check-circle-fill"></i>
+                <i *ngIf="entry.value.status === 'degraded'" class="bi bi-exclamation-circle-fill"></i>
+                <i *ngIf="entry.value.status === 'unhealthy'" class="bi bi-x-circle-fill"></i>
+                {{ entry.value.status }}
+            </span>
+            </div>
+
+            <div class="service-details">
+            <div class="detail">
+                <span class="label">Duração:</span>
+                <span class="value">{{ entry.value.duration }}</span>
+            </div>
+            <div *ngIf="entry.value.description" class="detail">
+                <span class="label">Descrição:</span>
+                <span class="value">{{ entry.value.description }}</span>
+            </div>
+            <div *ngIf="entry.value.exception" class="detail error">
+                <span class="label">Erro:</span>
+                <span class="value">{{ entry.value.exception }}</span>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- Estado vazio -->
+    <div *ngIf="!healthStatus && !loading && !error" class="empty-state">
+        <div class="empty-icon">
+        <i class="bi bi-hospital-fill text-warning"></i>
+        </div>
+        <h3>Nenhum dado de saúde disponível</h3>
+        <p>Clique no botão abaixo para verificar a saúde dos serviços.</p>
+    </div>
+
+    <!-- Ações -->
+    <div class="health-actions">
+        <button 
+        (click)="checkHealth()" 
+        [disabled]="loading" 
+        class="btn btn-primary">
+        <i class="bi bi-arrow-clockwise"></i>
+        {{ loading ? 'Verificando...' : 'Verificar Saúde' }}
+        </button>
+    </div>
+</div>

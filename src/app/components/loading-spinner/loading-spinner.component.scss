@@ -1,0 +1,76 @@
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        margin: 0;
+        color: #666;
+        font-size: 1rem;
+        font-weight: 500;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// Variantes de tamanho
+.loading-spinner.small {
+    padding: 1rem;
+
+    .spinner {
+        width: 30px;
+        height: 30px;
+        border-width: 3px;
+    }
+
+    p {
+        font-size: 0.8rem;
+    }
+}
+
+.loading-spinner.large {
+    padding: 4rem;
+
+    .spinner {
+        width: 70px;
+        height: 70px;
+        border-width: 5px;
+    }
+
+    p {
+        font-size: 1.2rem;
+    }
+}
+
+// Variantes de cor
+.loading-spinner.primary .spinner {
+    border-top-color: #007bff;
+}
+
+.loading-spinner.success .spinner {
+    border-top-color: #28a745;
+}
+
+.loading-spinner.danger .spinner {
+    border-top-color: #dc3545;
+}
+
+.loading-spinner.warning .spinner {
+    border-top-color: #ffc107;
+}
