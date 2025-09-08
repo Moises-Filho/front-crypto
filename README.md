@@ -1,59 +1,72 @@
-# CryptoMonitorAngular
+# CryptoMonitor Angular (Frontend)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.2.
+Dashboard para monitoramento de preços de criptomoedas, desenvolvido em **Angular 20**, consumindo a API do backend.
+markdown
+Copiar código
 
-## Development server
+## ⚙️ Tecnologias
+- **Angular 20**  
+- **TypeScript**  
+- **Bootstrap 5** (estilização e ícones)  
+- **RxJS** (consumo de API e reatividade)  
+- **Jasmine + Karma** para testes unitários  
+- **Docker** (opcional)  
 
-To start a local development server, run:
+## 🚀 Como rodar localmente
 
+### Pré-requisitos
+- Node.js 22+
+- npm ou yarn
+- Angular CLI (global, opcional)
+
+### Instalando dependências
 ```bash
+cd frontend
+npm install
+Rodando o servidor de desenvolvimento
+bash
+Copiar código
 ng serve
-```
+Acesse: http://localhost:4200
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Rodando com Docker
+bash
+Copiar código
+docker build -t crypto-monitor-frontend ./frontend
+docker run -p 4200:4200 crypto-monitor-frontend
+🔗 Conexão com o Backend
+Configure a variável de ambiente API_URL para apontar para a API do backend (por padrão https://localhost:5001).
 
-## Code scaffolding
+Endpoints consumidos:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+/cryptos → preços das criptomoedas
 
-```bash
-ng generate component component-name
-```
+/health → status dos serviços
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+🎨 Funcionalidades
+Dashboard com preços atualizados de criptomoedas
 
-```bash
-ng generate --help
-```
+Página de health check para monitorar a API
 
-## Building
+Atualização manual e automática
 
-To build the project run:
+Layout responsivo (desktop e mobile)
 
-```bash
-ng build
-```
+✅ Testes
+Executar testes unitários:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+bash
+Copiar código
+npm run test
+Executar lint:
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+bash
+Copiar código
+npm run lint
+📦 Scripts úteis
+bash
+Copiar código
+npm start        # Rodar servidor de desenvolvimento
+npm run build    # Build de produção
+npm run lint     # Verificação de estilo
+npm run test     # Testes unitários
