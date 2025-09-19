@@ -28,7 +28,7 @@ bash
 Copiar código
 ng serve
 Acesse: http://localhost:4200
-
+teste
 Rodando com Docker
 bash
 Copiar código
